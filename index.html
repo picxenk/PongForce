@@ -5,25 +5,150 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PongForce</title>
     <style>
+      :root {
+        --bg: #0a0c18;
+        --panel: #161a30;
+        --line: #2a3050;
+        --fg: #f2f4ff;
+        --muted: #8c93b3;
+        --accent: #8b9cff;
+      }
+
       html,
       body {
         margin: 0;
-        height: 100%;
-        background: #0a0c18;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       }
+
       body {
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 24px;
+        padding: 24px;
+        box-sizing: border-box;
       }
+
+      #stage {
+        flex: 0 1 800px;
+        min-width: 0;
+        line-height: 0;
+      }
+
       canvas {
+        display: block;
+        width: 100% !important;
+        height: auto !important;
         border-radius: 8px;
         box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      .panel {
+        flex: 0 0 220px;
+        width: 220px;
+        box-sizing: border-box;
+        padding: 20px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      .panel h2 {
+        margin: 0 0 18px;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+      }
+
+      .row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      .row output {
+        color: var(--accent);
+        font-size: 16px;
+      }
+
+      input[type='range'] {
+        width: 100%;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+
+      .scale {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .unit {
+        margin: 10px 0 18px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      button {
+        width: 100%;
+        padding: 9px 12px;
+        font: inherit;
+        font-size: 12px;
+        color: var(--fg);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        border-color: var(--accent);
+      }
+
+      @media (max-width: 860px) {
+        body {
+          flex-direction: column;
+        }
+
+        #stage {
+          flex: none;
+          width: 100%;
+          max-width: 800px;
+        }
+
+        .panel {
+          flex: none;
+          width: 100%;
+          max-width: 800px;
+        }
       }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
   </head>
   <body>
+    <div id="stage"></div>
+
+    <aside class="panel">
+      <h2>PHYSICS</h2>
+
+      <div class="row">
+        <label for="gravity">중력</label>
+        <output id="gravity-value" for="gravity">0.20</output>
+      </div>
+      <input id="gravity" type="range" min="0" max="0.5" step="0.01" value="0.2" />
+      <div class="scale"><span>0</span><span>0.5</span></div>
+      <p class="unit">px / frame²</p>
+
+      <button id="reset-gravity" type="button">기본값으로</button>
+    </aside>
+
     <script src="sketch.js"></script>
   </body>
 </html>
